@@ -5,10 +5,12 @@
  * - 圓形刻度環：剩餘時間的刻度保持亮藍，已經過的刻度從 12 點鐘方向順時針變暗。
  * - 「⋯」選單可改時間長度（預設 15／25／45／60 分鐘或自訂）。
  * - 時間到：播放提示音、跳出系統通知（使用者有允許時），並在頁面中央彈出「該休息了」視窗。
+ * - 按「好，去休息」切到休息階段，要自己按 ▶ 才開始倒數；休息時間到也會響鈴、通知並彈出「休息結束」。
+ *   依作息表的那一堂：休息倒數到下一堂開始；手動計時：休息 REST_MINUTES 分鐘。
  * - 狀態存在 localStorage，重新整理頁面後計時仍會接續。
  * - 依作息表自動計時（study-schedule.js）：每堂自習開始時自動開始倒數到下課並打開面板；
  *   中途才打開網頁就從剩餘時間開始。每堂只自動開始一次，手動暫停或重設後不會再被拉起來。
- *   「⋯」選單可關閉這個功能。
+ *   「⋯」選單可關閉這個功能。準時自動開始的那一堂會提醒「休息結束，自習 N 開始了」。
  */
 (function () {
   'use strict';
@@ -25,6 +27,9 @@
   const MINI_R = 15;
   const VIEW_KEY = 'focusTimerView';
   const STATUSES = ['idle', 'running', 'paused', 'done'];
+  const PHASES = ['focus', 'rest'];
+  const REST_MINUTES = 5;
+  const ON_TIME_MS = 2 * MS_PER_MIN;
   const AUTO_KEY = 'focusAutoSchedule';
   const HANDLED_KEY = 'focusScheduleSlot';
   const SCHEDULE_CHECK_MS = 15 * 1000;
@@ -51,11 +56,18 @@
 
   function makeIdle(minutes) {
     const durationMs = minutes * MS_PER_MIN;
-    return { durationMs, status: 'idle', endAt: 0, remainingMs: durationMs };
+    return { phase: 'focus', durationMs, status: 'idle', endAt: 0, remainingMs: durationMs };
+  }
+
+  // 舊版存的狀態沒有 phase，視為專注階段
+  function isValidPhase(s) {
+    if (s.phase === undefined || s.phase === 'focus') return true;
+    return PHASES.includes(s.phase) && Number.isFinite(s.focusMs) && s.focusMs >= MIN_MINUTES * MS_PER_MIN &&
+      s.focusMs <= MAX_MINUTES * MS_PER_MIN && Number.isFinite(s.restUntil);
   }
 
   function isValidState(s) {
-    return Boolean(s) && STATUSES.includes(s.status) &&
+    return Boolean(s) && STATUSES.includes(s.status) && isValidPhase(s) &&
       Number.isFinite(s.durationMs) && s.durationMs >= MIN_MINUTES * MS_PER_MIN &&
       s.durationMs <= MAX_MINUTES * MS_PER_MIN &&
       Number.isFinite(s.remainingMs) && Number.isFinite(s.endAt);
@@ -97,10 +109,21 @@
 
   // ── 操作 ───────────────────────────────────────────────
 
-  // 從「時間到」再來一輪就變成一般計時，不再屬於作息表的某一堂
+  function isRest() { return timer.phase === 'rest'; }
+
+  // 休息階段記著原本的專注長度，重設或休息完都回到它
+  function focusMs() { return isRest() ? timer.focusMs : timer.durationMs; }
+
+  function startFocus(ms) {
+    setTimer({ ...makeIdle(ms / MS_PER_MIN), status: 'running', endAt: Date.now() + ms });
+  }
+
+  // 從「時間到」再來一輪就變成一般計時，不再屬於作息表的某一堂；休息時間到了按 ▶ 就回去專注
   function start() {
     unlockAudio();
     askNotificationPermission();
+    if (isRest() && timer.status === 'done') { startFocus(timer.focusMs); return; }
+    if (isRest() && timer.status === 'idle' && timer.restUntil) { startScheduledRest(); return; }
     const again = timer.status === 'done';
     const fromMs = again ? timer.durationMs : remainingMs();
     setTimer({ ...timer, slot: again ? null : timer.slot, status: 'running', endAt: Date.now() + fromMs, remainingMs: fromMs });
@@ -110,8 +133,37 @@
     setTimer({ ...timer, status: 'paused', endAt: 0, remainingMs: remainingMs() });
   }
 
+  // 依作息表的休息：不管多晚才按開始，都倒數到下一堂自習開始
+  function startScheduledRest() {
+    const leftMs = timer.restUntil - Date.now();
+    if (leftMs <= 0) { reset(); return; }
+    setTimer({ ...timer, status: 'running', endAt: timer.restUntil, remainingMs: leftMs });
+  }
+
   function reset() {
-    setTimer(makeIdle(timer.durationMs / MS_PER_MIN));
+    setTimer(makeIdle(focusMs() / MS_PER_MIN));
+  }
+
+  // 作息表的某一堂：休息到下一堂開始，今天最後一堂或快上課了就不休息；手動計時：固定 REST_MINUTES 分鐘
+  function restPlan() {
+    const block = currentSlotBlock();
+    if (!block) return { ms: REST_MINUTES * MS_PER_MIN, until: 0 };
+    const next = Sched.nextStudyAfter(block);
+    if (!next) return null;
+    const until = Sched.startDate(new Date(), next).getTime();
+    const ms = until - Date.now();
+    return ms >= MIN_AUTO_MS ? { ms, until } : null;
+  }
+
+  // 按「好，去休息」：切到休息階段但不自動倒數，要自己按 ▶ 開始
+  function enterRest() {
+    const plan = restPlan();
+    if (!plan) { reset(); return; }
+    setTimer({
+      phase: 'rest', durationMs: plan.ms, status: 'idle', endAt: 0, remainingMs: plan.ms,
+      focusMs: focusMs(), restUntil: plan.until, slot: null
+    });
+    openPanel();
   }
 
   function setDuration(minutes) {
@@ -125,10 +177,23 @@
   }
 
   function finish() {
+    if (isRest()) { finishRest(); return; }
     setTimer({ ...timer, status: 'done', endAt: 0, remainingMs: 0 });
+    remind(focusEndAlert());
+  }
+
+  // 依作息表的休息結束時下一堂剛好開始：交給自動計時開始那一堂並提醒，不重複提醒
+  function finishRest() {
+    const scheduled = Boolean(timer.restUntil);
+    setTimer({ ...timer, status: 'done', endAt: 0, remainingMs: 0 });
+    if (scheduled) checkSchedule();
+    if (isRest()) remind(restEndAlert());
+  }
+
+  function remind(alert) {
     playChime();
-    showNotification();
-    showRestModal();
+    showNotification(alert.notice, alert.text);
+    showAlert(alert);
   }
 
   // 畫面每 250ms 更新；另排一個單次 timeout 在結束時間點觸發，
@@ -192,10 +257,12 @@
     writeStore(HANDLED_KEY, key);
     const endAt = Sched.endDate(now, block).getTime();
     const leftMs = endAt - Date.now();
-    if (isActive() || leftMs < MIN_AUTO_MS) return;
-    setTimer({ durationMs: block.dur * MS_PER_MIN, status: 'running', endAt, remainingMs: leftMs, slot: key });
-    closeRestModal('keep');
+    if ((isActive() && !isRest()) || leftMs < MIN_AUTO_MS) return;
+    setTimer({ phase: 'focus', durationMs: block.dur * MS_PER_MIN, status: 'running', endAt, remainingMs: leftMs, slot: key });
+    closeAlert('keep');
     openPanel();
+    // 準時開始才提醒；中途才打開網頁就安靜接上
+    if (Date.now() - Sched.startDate(now, block).getTime() <= ON_TIME_MS) remind(studyStartAlert(block));
   }
 
   // 自動開始時沒有使用者操作，瀏覽器不讓播音效；在第一次點擊或按鍵時先解鎖
@@ -256,11 +323,11 @@
     }
   }
 
-  function showNotification() {
+  function showNotification(title, body) {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
     try {
-      const note = new Notification('專注工作階段結束', {
-        body: restMessage(),
+      const note = new Notification(title, {
+        body,
         icon: 'icons/icon-192.png',
         tag: 'focus-timer'
       });
@@ -270,35 +337,64 @@
     }
   }
 
-  // ── 休息提醒視窗 ───────────────────────────────────────
+  // ── 提醒視窗（該休息了／休息結束／自習開始） ───────────
 
   // 沿用全站 .modal-overlay 樣式；app.js 偵測到開啟中的 .modal-overlay 會暫停鍵盤快捷鍵
-  function buildRestModal() {
+  function buildAlertModal() {
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay focus-rest-overlay hidden';
     overlay.innerHTML = `
       <div class="modal-box focus-rest-box" role="alertdialog" aria-modal="true"
            aria-labelledby="focus-rest-title" aria-describedby="focus-rest-text">
-        <div class="focus-rest-icon" aria-hidden="true">☕</div>
-        <h3 id="focus-rest-title" class="focus-rest-title">該休息了</h3>
+        <div class="focus-rest-icon" aria-hidden="true"></div>
+        <h3 id="focus-rest-title" class="focus-rest-title"></h3>
         <p id="focus-rest-text" class="focus-rest-text"></p>
-        <div class="focus-rest-actions">
-          <button type="button" class="modal-btn ghost" data-rest="again">再專注一輪</button>
-          <button type="button" class="modal-btn focus-rest-ok" data-rest="ok">好，去休息</button>
-        </div>
+        <div class="focus-rest-actions"></div>
       </div>`;
     overlay.addEventListener('click', e => {
-      const btn = e.target.closest('[data-rest]');
-      if (btn) closeRestModal(btn.dataset.rest);
-      else if (e.target === overlay) closeRestModal('ok');
+      const btn = e.target.closest('[data-choice]');
+      if (btn) closeAlert(btn.dataset.choice);
+      else if (e.target === overlay) closeAlert(ui.alertDismiss);
     });
     overlay.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       e.stopPropagation();
-      closeRestModal('ok');
+      closeAlert(ui.alertDismiss);
     });
     document.body.appendChild(overlay);
     return overlay;
+  }
+
+  function focusEndAlert() {
+    return {
+      icon: '☕', title: '該休息了', notice: '專注工作階段結束', text: restMessage(), dismiss: 'rest',
+      buttons: [{ choice: 'again', label: '再專注一輪' }, { choice: 'rest', label: '好，去休息', primary: true }]
+    };
+  }
+
+  function restEndAlert() {
+    const minutes = Math.round(timer.focusMs / MS_PER_MIN);
+    return {
+      icon: '⏰', title: '休息結束', notice: '休息時間結束', text: '休息時間到了，回來繼續專注吧！', dismiss: 'later',
+      buttons: [{ choice: 'later', label: '稍後' }, { choice: 'focus', label: `開始專注 ${minutes} 分`, primary: true }]
+    };
+  }
+
+  function studyStartAlert(block) {
+    const { title, text } = Sched.studyStartText(block);
+    return {
+      icon: '📖', title, notice: title, text, dismiss: 'ok',
+      buttons: [{ choice: 'ok', label: '好，開始專注', primary: true }]
+    };
+  }
+
+  function alertButton({ choice, label, primary }) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = primary ? 'modal-btn focus-rest-ok' : 'modal-btn ghost';
+    btn.dataset.choice = choice;
+    btn.textContent = label;
+    return btn;
   }
 
   function restMessage() {
@@ -308,20 +404,32 @@
     return `已經專注 ${minutes} 分鐘了，起來動一動、喝口水，讓眼睛休息一下吧！`;
   }
 
-  function showRestModal() {
+  function showAlert(alert) {
     if (!ui.rest) return;
-    ui.rest.querySelector('.focus-rest-text').textContent = restMessage();
-    ui.restReturnFocus = document.activeElement;
+    const q = sel => ui.rest.querySelector(sel);
+    q('.focus-rest-icon').textContent = alert.icon;
+    q('.focus-rest-title').textContent = alert.title;
+    q('.focus-rest-text').textContent = alert.text;
+    q('.focus-rest-actions').replaceChildren(...alert.buttons.map(alertButton));
+    ui.alertDismiss = alert.dismiss;
+    if (ui.rest.classList.contains('hidden')) ui.restReturnFocus = document.activeElement;
     ui.rest.classList.remove('hidden');
-    ui.rest.querySelector('.focus-rest-ok').focus();
+    q('.focus-rest-ok').focus();
   }
 
-  // 'ok'：結束這輪、回到待命；'again'：立刻再開始一輪；'keep'：只關視窗（下一堂已自動開始）
-  function closeRestModal(choice) {
+  // 'rest'：切到休息（自己按 ▶ 才倒數）；'again'：立刻再專注一輪；'focus'：休息完開始專注；
+  // 'later'：休息完先回到待命；'ok'／'keep'：只關視窗（'keep'＝下一堂已自動開始）
+  function runChoice(choice) {
+    if (choice === 'again') start();
+    else if (choice === 'rest') enterRest();
+    else if (choice === 'focus') startFocus(focusMs());
+    else if (choice === 'later' && timer.status === 'done') reset();
+  }
+
+  function closeAlert(choice) {
     if (!ui.rest || ui.rest.classList.contains('hidden')) return;
     ui.rest.classList.add('hidden');
-    if (choice === 'again') start();
-    else if (choice === 'ok' && timer.status === 'done') reset();
+    runChoice(choice);
     const back = ui.restReturnFocus;
     ui.restReturnFocus = null;
     if (back && typeof back.focus === 'function' && document.contains(back)) back.focus();
@@ -434,12 +542,19 @@
   }
 
   function subText(ms) {
+    const rest = isRest();
     switch (timer.status) {
-      case 'running': return formatClock(ms);
-      case 'paused': return `已暫停 · ${formatClock(ms)}`;
-      case 'done': return '休息一下吧';
-      default: return '按下 ▶ 開始專注';
+      case 'running': return rest ? `休息中 · ${formatClock(ms)}` : formatClock(ms);
+      case 'paused': return `${rest ? '休息' : ''}已暫停 · ${formatClock(ms)}`;
+      case 'done': return rest ? '回來專注吧' : '休息一下吧';
+      default: return rest ? '按下 ▶ 開始休息' : '按下 ▶ 開始專注';
     }
+  }
+
+  function playLabel() {
+    if (timer.status === 'running') return '暫停';
+    if (timer.status === 'done') return isRest() ? '開始專注' : '再來一輪';
+    return isRest() ? '開始休息' : '開始';
   }
 
   function render() {
@@ -456,15 +571,16 @@
     ui.big.classList.toggle('is-text', timer.status === 'done');
     ui.sub.textContent = subText(ms);
 
-    const running = timer.status === 'running';
-    const playLabel = running ? '暫停' : (timer.status === 'done' ? '再來一輪' : '開始');
-    ui.play.innerHTML = running ? ICONS.pause : ICONS.play;
-    ui.play.title = playLabel;
-    ui.play.setAttribute('aria-label', playLabel);
-    ui.reset.disabled = timer.status === 'idle';
+    const label = playLabel();
+    ui.play.innerHTML = timer.status === 'running' ? ICONS.pause : ICONS.play;
+    ui.play.title = label;
+    ui.play.setAttribute('aria-label', label);
+    ui.reset.disabled = timer.status === 'idle' && !isRest();
     ui.panel.dataset.status = timer.status;
+    ui.panel.dataset.phase = isRest() ? 'rest' : 'focus';
+    ui.title.textContent = isRest() ? '休息時間' : '專注工作階段';
 
-    const durMin = timer.durationMs / MS_PER_MIN;
+    const durMin = focusMs() / MS_PER_MIN;
     ui.presets.forEach(b => b.classList.toggle('active', Number(b.dataset.min) === durMin));
 
     renderSlot();
@@ -483,10 +599,11 @@
     ui.btn.classList.toggle('is-running', timer.status === 'running');
     ui.btn.classList.toggle('is-paused', timer.status === 'paused');
     ui.btn.classList.toggle('is-done', timer.status === 'done');
+    ui.btn.classList.toggle('is-rest', isRest());
     ui.badge.hidden = !active || view === 'mini';
     ui.badge.textContent = ms < MS_PER_MIN ? `${Math.ceil(ms / 1000)}s` : String(Math.ceil(ms / MS_PER_MIN));
     ui.btn.title = active
-      ? `專注工作階段：剩 ${formatClock(ms)}${timer.status === 'paused' ? '（已暫停）' : ''}`
+      ? `${isRest() ? '休息時間' : '專注工作階段'}：剩 ${formatClock(ms)}${timer.status === 'paused' ? '（已暫停）' : ''}`
       : '專注工作階段（番茄鐘）';
   }
 
@@ -559,8 +676,9 @@
     setDuration(minutes);
   }
 
+  // 點提醒視窗的按鈕不算點到面板外：否則面板先收合、把「時間到」重設掉，按鈕就拿不到這一輪的狀態
   function onDocumentPointer(e) {
-    if (view !== 'full') return;
+    if (view !== 'full' || (ui.rest && ui.rest.contains(e.target))) return;
     const insidePanel = ui.panel.contains(e.target) || ui.btn.contains(e.target);
     if (!insidePanel) { collapse(); return; }
     const insideMenu = ui.menu.contains(e.target) || ui.menuBtn.contains(e.target);
@@ -590,6 +708,7 @@
     ui.ticks = Array.from(ui.panel.querySelectorAll('.focus-ring .focus-tick'));
     ui.miniArc = q('.focus-mini-arc');
     ui.miniTime = q('.focus-mini-time');
+    ui.title = q('.focus-title');
     ui.big = q('.focus-big');
     ui.num = q('.focus-num');
     ui.unit = q('.focus-unit');
@@ -602,7 +721,7 @@
     ui.customInput = q('.focus-custom-input');
     ui.slotText = q('.focus-slot-text');
     ui.autoInput = q('.focus-auto-input');
-    ui.rest = buildRestModal();
+    ui.rest = buildAlertModal();
 
     ui.btn.addEventListener('click', () => (view === 'full' ? collapse() : openPanel()));
     ui.panel.addEventListener('click', onPanelClick);

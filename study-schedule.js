@@ -66,12 +66,20 @@
     return BLOCKS.find(b => b.type === 'study' && b.start > m) || null;
   }
 
-  // 該段在 date 這一天的結束時刻；盥洗的 24:00 會自動進位成隔天 00:00
-  function endDate(date, block) {
+  function nextStudyAfter(block) {
+    return BLOCKS.slice(block.index + 1).find(b => b.type === 'study') || null;
+  }
+
+  // 在 date 這一天第 minutes 分鐘的時刻；超過 24:00 會自動進位成隔天
+  function dateAtMinute(date, minutes) {
     const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    d.setMinutes(block.end);
+    d.setMinutes(minutes);
     return d;
   }
+
+  // 該段在 date 這一天的開始／結束時刻；盥洗的 24:00 會自動進位成隔天 00:00
+  const startDate = (date, block) => dateAtMinute(date, block.start);
+  const endDate = (date, block) => dateAtMinute(date, block.end);
 
   function slotKey(date, block) {
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}#${block.index}`;
@@ -84,12 +92,21 @@
 
   function afterStudyText(block) {
     const after = BLOCKS[block.index + 1];
-    const next = BLOCKS.slice(block.index + 1).find(b => b.type === 'study');
+    const next = nextStudyAfter(block);
     if (!next) return `${block.label} 結束了，今天的自習全部完成，去盥洗準備休息吧！`;
     const what = after.type === 'rest'
       ? `休息 ${durationText(after.dur)}`
       : `${after.name}時間 ${durationText(after.dur)}`;
     return `${block.label} 結束了，${what}，${formatMin(next.start)} 開始${next.label}。`;
+  }
+
+  // 自習時間一到、計時器自動開始時的提醒文字
+  function studyStartText(block) {
+    const before = BLOCKS[block.index - 1];
+    let title = '開始自習';
+    if (before && before.type === 'rest') title = '休息結束';
+    else if (before) title = `${before.name}時間結束`;
+    return { title, text: `${block.label} 開始了，專注到 ${formatMin(block.end)}。` };
   }
 
   // 計時器面板上的一行狀態
@@ -219,8 +236,8 @@
   }
 
   const api = {
-    BLOCKS, blockAt, nextStudy, endDate, slotKey, blockFromSlot,
-    afterStudyText, statusText, formatMin, openModal, closeModal
+    BLOCKS, blockAt, nextStudy, nextStudyAfter, startDate, endDate, slotKey, blockFromSlot,
+    afterStudyText, studyStartText, statusText, formatMin, openModal, closeModal
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.StudySchedule = api;

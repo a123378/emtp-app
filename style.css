@@ -3443,6 +3443,17 @@ body:has(.progress-restore-toast.show) .reading-progress-pill.show {
   0%, 100% { box-shadow: 0 0 0 0 var(--focus-glow); }
   50%      { box-shadow: 0 0 0 7px transparent; }
 }
+/* 休息階段改用綠色，一眼分得出正在專注還是休息 */
+.focus-panel[data-phase="rest"], #focus-btn.is-rest {
+  --focus-accent: #16a34a;
+  --focus-accent-ink: #ffffff;
+  --focus-glow: rgba(22, 163, 74, 0.28);
+}
+[data-theme="dark"] .focus-panel[data-phase="rest"], [data-theme="dark"] #focus-btn.is-rest {
+  --focus-accent: #4ade80;
+  --focus-accent-ink: #0b2a17;
+  --focus-glow: rgba(74, 222, 128, 0.25);
+}
 @media (prefers-reduced-motion: reduce) {
   .focus-panel, #focus-btn.is-done, .focus-panel[data-status="done"] .focus-play { animation: none; }
   .focus-tick { transition: none; }
