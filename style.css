@@ -3502,14 +3502,14 @@ body:has(.progress-restore-toast.show) .reading-progress-pill.show {
 
 /* ── 每日作息視窗（study-schedule.js） ─────────────────── */
 :root {
-  --sched-wash: #6d4fc2;
-  --sched-wash-soft: #f0ebfb;
-  --sched-now: #d1453b;
+  --sched-wash: #6E50A8;
+  --sched-wash-soft: #F3EEFB;
+  --sched-now: #C8503F;
 }
 [data-theme="dark"] {
-  --sched-wash: #b7a2f5;
-  --sched-wash-soft: #221c36;
-  --sched-now: #ff6e61;
+  --sched-wash: #C9B6F0;
+  --sched-wash-soft: #332F55;
+  --sched-now: #F08A7A;
 }
 .sched-box { max-width: 880px; }
 .sched-top {
