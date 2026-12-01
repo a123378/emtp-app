@@ -42,6 +42,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 .done b, tr.done b { color: #666; }
 .ref { white-space: normal; }
 .ref .t { white-space: nowrap; }
+.chap, .tier.pb { break-before: page; }
+.chap > .tier { margin-top: 0; }
+.chap > h2:first-child, .chap > .box:first-child > h2:first-child { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -127,8 +130,8 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 
 
 <!-- =================== 第一優先 =================== -->
+<section class="chap">
 <div class="tier">第一優先：官方常考＋重答後還不會（CH27、50、26、52、36、39、30、49、34、20）</div>
-
 <h2>CH27 頭頸脊椎與顏面外傷 <span class="st">第 1 名｜官方 26｜總複習 21｜重答 19：再錯 6、二選一 3、疑慮 2、會了 8｜未重答：錯 1、疑慮 0</span></h2>
 <p class="often">官方常考：脊椎損傷（6）、頭部外傷評估處置（6）、頭部外傷（4）、顏面與眼耳牙（5）。111～114 年每年 3～5 題。</p>
 <div class="g2">
@@ -196,7 +199,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </ul>
 </div>
 </div>
+</section>
 
+<section class="chap" style="zoom:0.9">
 <h2>CH50 毒物學 <span class="st">第 2 名｜官方 19｜總複習 17｜重答 22：再錯 9、二選一 2、疑慮 2、會了 9</span></h2>
 <p class="often">官方常考：毒蛇咬傷（5）、有機磷（3）、藥物濫用（3）、中毒症候群（2）、腸胃道除污（2）。</p>
 <div class="g2">
@@ -261,7 +266,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </ul>
 </div>
 </div>
+</section>
 
+<section class="chap">
 <h2>CH26 出血、休克與止血治療 <span class="st">第 3 名｜官方 30｜總複習 23｜重答 14：再錯 7、二選一 4、疑慮 1、會了 2</span></h2>
 <p class="often">官方常考：致命性出血止血（10）、休克急救處置（6）、休克類型（5）、輸血（3）。113～114 年仍有十多題<b>你還沒寫的官方題</b>。</p>
 <div class="g2">
@@ -308,7 +315,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </ul>
 </div>
 </div>
+</section>
 
+<section class="chap">
 <h2>CH52 大量病人與災難應變 <span class="st">第 4 名｜官方 24｜總複習 15｜重答 16：再錯 7、二選一 1、疑慮 1、會了 7</span></h2>
 <p class="often">官方常考：事故指揮系統 ICS（9）、大量病人檢傷（9）、現場作業與後送（6）。每年 2～4 題。</p>
 <div class="g2">
@@ -357,7 +366,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </ul>
 </div>
 </div>
+</section>
 
+<section class="chap">
 <h2>CH36 神經系統急症與急性腦中風 <span class="st">第 5 名｜官方 20｜總複習 20｜重答 19：再錯 8、二選一 1、疑慮 2、會了 8</span></h2>
 <p class="often">官方常考：急性腦中風（9）、顏面神經麻痺（4）、癲癇、重症肌無力、腦幹檢查。</p>
 <div class="g2">
@@ -419,7 +430,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </tr>
 </table>
 <p class="note">記法「<b>25 拍 CT、45 看 CT、60 給藥、90 通血管</b>」：中風照順序先拍、再看、再給藥；只要是<b>給血栓溶解藥</b>，不管中風或心梗都是 <b>60</b>；只要是<b>心導管打通血管</b>，不管從到院或第一次接觸算起都是 <b>90</b>；E-CPR 上機也是 60。</p>
+</section>
 
+<section class="chap">
 <h2>CH39 血液與腫瘤急症 <span class="st">第 6 名｜官方 13｜總複習 12｜重答 15：再錯 8、二選一 0、疑慮 2、會了 5</span></h2>
 <p class="often">官方常考：血液科急症（貧血、血友病、淋巴瘤）（6）、腫瘤急症到院前處置（4）、血液組成（3）。</p>
 <div class="g2">
@@ -469,8 +482,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </table>
 </div>
 </div>
+</section>
 
-<div class="g2">
+<section class="chap">
 <div class="box">
 <h2>CH30 軟組織骨骼與壓砸傷 <span class="st">第 7 名｜官方 20｜總複習 18｜重答 12：再錯 5、二選一 2、疑慮 1、會了 4｜未重答：錯 0、疑慮 1</span></h2>
 <p class="often">官方常考：骨骼外傷個論（5）、外傷型式（4）、壓砸傷（4）、電傷害（2）。</p>
@@ -498,6 +512,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 動物咬傷＝高風險污染傷口：沖洗、破傷風疫苗、抗生素，<b>不立即縫合</b>（延遲縫合） <span class="pg">p.789–791</span> <span class="ref"><span class="t">112-46（會了）</span></span></li>
 </ul>
 </div>
+</section>
+
+<section class="chap">
 <div class="box">
 <h2>CH49 婦產急症 <span class="st">第 8 名｜官方 14｜總複習 10｜重答 11：再錯 5、二選一 2、疑慮 0、會了 4</span></h2>
 <p class="often">官方常考：懷孕母體生理變化（6）、生產相關急症（4）、急產。</p>
@@ -521,8 +538,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 第三期<b>無痛性大量鮮紅出血</b>、子宮放鬆不痛、前胎剖腹產＝<b>前置胎盤</b>（胎盤早期剝離會痛、子宮硬） <span class="pg">p.1294</span> <span class="ref"><span class="t">H-67（會了）</span></span></li>
 </ul>
 </div>
-</div>
+</section>
 
+<section class="chap">
 <h2>CH34 心臟與血管急症 <span class="st">第 9 名｜官方 18｜總複習 22｜重答 15：再錯 6、二選一 1、疑慮 1、會了 7</span></h2>
 <p class="often">官方常考：主動脈剝離（4）、急性冠心症（4）、心包膜填塞（3）、肺動脈栓塞、心衰竭與心因性休克、心律不整。</p>
 <div class="g2">
@@ -566,8 +584,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </ul>
 </div>
 </div>
+</section>
 
-<div class="g2">
+<section class="chap">
 <div class="box">
 <h2>CH20 身體診察 <span class="st">第 10 名｜官方 21｜總複習 20｜重答 13：再錯 3、二選一 4、疑慮 1、會了 5</span></h2>
 <p class="often">官方常考：腹部（4）、胸部呼吸系統（4）、特殊呼吸型態（3）、頭頸部、意識評估。</p>
@@ -596,12 +615,11 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 高齡＋感染源＋qSOFA 陽性的低體溫→想<b>敗血症</b> <span class="ref"><span class="t">G-44（會了）</span></span></li>
 </ul>
 </div>
-</div>
+</section>
 
 <!-- =================== 第二優先 =================== -->
+<section class="chap">
 <div class="tier">第二優先（CH33、35、43、58、53、29、15、16、54、12、28、05）</div>
-
-<div class="g2">
 <div class="box">
 <h2>CH33 心電圖判定 <span class="st">第 11 名｜官方 25｜總複習 21｜重答 10：再錯 4、二選一 2、疑慮 0、會了 4</span></h2>
 <p class="often">官方常考：心肌缺血梗塞變化（4）、節律異常（4）、傳導異常（3）、到院前心電圖，另 11 題附圖判讀。</p>
@@ -625,20 +643,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ <b>Osborn 波</b>（J 波）＝低體溫 <span class="ref"><span class="t">108-74（會了）</span></span>；★ <b>MAT</b>＝P 波清楚但形態多變 <span class="ref"><span class="t">B-30（會了）</span></span></li>
 </ul>
 </div>
-<div class="box">
-<h2>CH58 空中救護體系 <span class="st">第 14 名｜官方 8｜總複習 8｜重答 9：再錯 4、二選一 0、疑慮 2、會了 3</span></h2>
-<ul>
-<li>★★ <b>空中轉診</b>（病人已在醫療機構，如離島醫院後送本島）主管＝<b>衛福部</b>，由空中轉診審核中心審查；空勤總隊、國軍只是執行單位 <span class="pg">p.1564、1569</span> <span class="ref"><span class="t">H-76（再錯）</span></span></li>
-<li>★★ 隨機空中救護人員（救護直昇機管理辦法第 11 條）＝<b>醫師、護理人員、高級、中級救護技術員</b>；初級 EMT、呼吸治療師、實習醫學生不行；<b>沒有年齡限制</b> <span class="pg">p.1584</span> <span class="ref"><span class="t">111-95（再錯）</span></span></li>
-<li>★★ 空中救護五大優點：縮短運送與治療時間、降低死亡、避免永久殘廢、節省醫療成本、穩定醫病情緒；<b>不含降低運送風險</b>（飛行本身增加風險） <span class="pg">p.1563</span> <span class="ref"><span class="t">112-95（再錯）</span></span></li>
-<li>★★ 空中救護適應症（附表三）：呼吸 <b>＞30 或＜10</b>、心跳 <b>＞150 或＜50</b>、昏迷指數 <b>＜10 或降低＞2 分</b>、二三度燒傷 <b>達 10％</b>（或顏面、會陰） <span class="pg">p.1589</span> <span class="ref"><span class="t">P115-2-98（再錯）</span></span></li>
-<li class="done">✓ 氣胸病人空中後送：依<b>波以耳定律</b>高空會膨脹成張力性氣胸→<b>起飛前排除氣胸或先置胸管</b> <span class="pg">p.1571</span> <span class="ref"><span class="t">114-98（會了）</span></span></li>
-<li class="done">✓ 直昇機 vs 固定翼（表 58-1）：直昇機只贏<b>機動性、垂直起降</b>；<b>醫療、安全、天候條件與運送人數都輸</b>固定翼（記法：直昇機到得了，固定翼載得好） <span class="pg">p.1568</span> <span class="ref"><span class="t">110-84（會了）</span></span></li>
-<li class="done">✓ 空中轉送飛行前準備：氧氣備 <b>1.5 倍飛行時間</b>、<b>登機前預設兩條靜脈通路</b>、用精密輸液裝置；潛水後 24 小時（≥30 公尺 <b>36 小時</b>）內避免飛行，非飛不可→<b>海平面壓力飛行</b> <span class="pg">p.1571、1573</span> <span class="ref"><span class="t">A-94（會了）</span></span></li>
-</ul>
-</div>
-</div>
+</section>
 
+<section class="chap">
 <h2>CH35 呼吸系統急症 <span class="st">第 12 名｜官方 19｜總複習 23｜重答 17：再錯 5、二選一 2、疑慮 0、會了 10</span></h2>
 <p class="often">官方常考：阻塞性呼吸道疾病（9，最大宗）、肺栓塞（3）、病理機轉（3）、病人照護。</p>
 <div class="g2">
@@ -675,7 +682,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </ul>
 </div>
 </div>
+</section>
 
+<section class="chap">
 <h2>CH43 新興傳染病與疫災防治 <span class="st">第 13 名｜官方 15｜總複習 14｜重答 15：再錯 4、二選一 2、疑慮 0、會了 9</span></h2>
 <p class="often">官方常考：新興感染症（6）、生物防護與生物恐怖（4）、PPE（2）、感控措施（2）。</p>
 <div class="g2">
@@ -712,8 +721,24 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </ul>
 </div>
 </div>
+</section>
 
-<div class="g2">
+<section class="chap">
+<div class="box">
+<h2>CH58 空中救護體系 <span class="st">第 14 名｜官方 8｜總複習 8｜重答 9：再錯 4、二選一 0、疑慮 2、會了 3</span></h2>
+<ul>
+<li>★★ <b>空中轉診</b>（病人已在醫療機構，如離島醫院後送本島）主管＝<b>衛福部</b>，由空中轉診審核中心審查；空勤總隊、國軍只是執行單位 <span class="pg">p.1564、1569</span> <span class="ref"><span class="t">H-76（再錯）</span></span></li>
+<li>★★ 隨機空中救護人員（救護直昇機管理辦法第 11 條）＝<b>醫師、護理人員、高級、中級救護技術員</b>；初級 EMT、呼吸治療師、實習醫學生不行；<b>沒有年齡限制</b> <span class="pg">p.1584</span> <span class="ref"><span class="t">111-95（再錯）</span></span></li>
+<li>★★ 空中救護五大優點：縮短運送與治療時間、降低死亡、避免永久殘廢、節省醫療成本、穩定醫病情緒；<b>不含降低運送風險</b>（飛行本身增加風險） <span class="pg">p.1563</span> <span class="ref"><span class="t">112-95（再錯）</span></span></li>
+<li>★★ 空中救護適應症（附表三）：呼吸 <b>＞30 或＜10</b>、心跳 <b>＞150 或＜50</b>、昏迷指數 <b>＜10 或降低＞2 分</b>、二三度燒傷 <b>達 10％</b>（或顏面、會陰） <span class="pg">p.1589</span> <span class="ref"><span class="t">P115-2-98（再錯）</span></span></li>
+<li class="done">✓ 氣胸病人空中後送：依<b>波以耳定律</b>高空會膨脹成張力性氣胸→<b>起飛前排除氣胸或先置胸管</b> <span class="pg">p.1571</span> <span class="ref"><span class="t">114-98（會了）</span></span></li>
+<li class="done">✓ 直昇機 vs 固定翼（表 58-1）：直昇機只贏<b>機動性、垂直起降</b>；<b>醫療、安全、天候條件與運送人數都輸</b>固定翼（記法：直昇機到得了，固定翼載得好） <span class="pg">p.1568</span> <span class="ref"><span class="t">110-84（會了）</span></span></li>
+<li class="done">✓ 空中轉送飛行前準備：氧氣備 <b>1.5 倍飛行時間</b>、<b>登機前預設兩條靜脈通路</b>、用精密輸液裝置；潛水後 24 小時（≥30 公尺 <b>36 小時</b>）內避免飛行，非飛不可→<b>海平面壓力飛行</b> <span class="pg">p.1571、1573</span> <span class="ref"><span class="t">A-94（會了）</span></span></li>
+</ul>
+</div>
+</section>
+
+<section class="chap">
 <div class="box">
 <h2>CH53 危害物質核生化 <span class="st">第 15 名｜官方 19｜總複習 14｜重答 10：再錯 4、二選一 0、疑慮 0、會了 6</span></h2>
 <table>
@@ -733,6 +758,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ <b>刺激性物質</b>＝氯氣、氨氣、酸鹼蒸氣；<b>氰化物屬化學窒息劑</b> <span class="pg">p.1457</span> <span class="ref"><span class="t">H-48（會了）</span></span></li>
 </ul>
 </div>
+</section>
+
+<section class="chap">
 <div class="box">
 <h2>CH29 腹骨盆部外傷 <span class="st">第 16 名｜官方 14｜總複習 15｜重答 11：再錯 2、二選一 4、疑慮 1、會了 4</span></h2>
 <ul>
@@ -745,9 +773,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 服<b>乙型阻斷劑</b>的老人心跳無法反映失血；E-FAST 陰性不能排除出血；Cullen＝<b>臍周瘀青</b>；允許性低血壓 SBP 80～90 <span class="pg">p.774、778、783、711</span> <span class="ref"><span class="t">113-40（會了）</span></span></li>
 </ul>
 </div>
-</div>
+</section>
 
-<div class="g2">
+<section class="chap">
 <div class="box">
 <h2>CH15 呼吸道技術篇 <span class="st">第 17 名｜官方 15｜總複習 17｜重答 10：再錯 4、二選一 0、疑慮 0、會了 6｜未重答：錯 0、疑慮 1</span></h2>
 <p class="often">官方常考：氣管內管插管（7）、HEAVEN（4，113～114 年連考 3 題）、RSI。</p>
@@ -771,6 +799,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ SALAD：管子放好後<b>先抽吸管內</b>再接 BVM <span class="ref"><span class="t">A-32（會了）</span></span>；★ 食道氣管併合管禁用於有嘔吐反射者 <span class="ref"><span class="t">E-100（會了）</span></span></li>
 </ul>
 </div>
+</section>
+
+<section class="chap">
 <div class="box">
 <h2>CH16 緊急救護藥理學 <span class="st">第 20 名｜官方 9｜總複習 15｜重答 12：再錯 4、二選一 0、疑慮 1、會了 7</span></h2>
 <p class="often">官方常考：藥物作用（3）、心血管急救藥物（2）、管制藥品。你在 A～G 錯 6 題。</p>
@@ -791,9 +822,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ NTG 後劇烈頭痛、血壓下降＝<b>顱內血管擴張</b> <span class="ref"><span class="t">114-20（會了）</span></span>；？ Midazolam 可肌肉注射止癲癇 <span class="ref"><span class="t">113-8（會了）</span></span></li>
 </ul>
 </div>
-</div>
+</section>
 
-<div class="g2">
+<section class="chap">
 <div class="box">
 <h2>CH54 大型活動之緊急醫療 <span class="st">第 22 名｜官方 9｜總複習 12｜重答 11：再錯 4、二選一 0、疑慮 0、會了 7</span></h2>
 <p class="often">官方常考：醫療設站「人事時地物」（3）、緊急應變管理（2）、馬拉松設站。</p>
@@ -808,6 +839,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 隊伍會移動（越野賽、遶境）→醫療站跟著移動 <span class="ref"><span class="t">F-43（會了）</span></span></li>
 </ul>
 </div>
+</section>
+
+<section class="chap">
 <div class="box">
 <h2>CH12 人體基本解剖與生理 <span class="st">第 23 名｜官方 17｜總複習 21｜重答 9：再錯 3、二選一 0、疑慮 1、會了 5</span></h2>
 <p class="often">官方常考：周邊神經（4）、細胞構造（3）、呼吸生理、中樞神經、循環。</p>
@@ -831,9 +865,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 支氣管越往下<b>軟骨越少、平滑肌越多</b>；氣喘是小支氣管與細支氣管平滑肌收縮變窄 <span class="pg">p.266</span> <span class="ref"><span class="t">H-87（會了）</span></span></li>
 </ul>
 </div>
-</div>
+</section>
 
-<div class="g2">
+<section class="chap">
 <div class="box">
 <h2>CH28 胸部外傷 <span class="st">第 24 名｜官方 20｜總複習 20｜重答 10：再錯 1、二選一 3、疑慮 1、會了 5</span></h2>
 <p class="often">官方常考：六種致命胸傷（9）、胸部外傷個論（9）、胸部超音波（2）。</p>
@@ -852,6 +886,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 超音波：<b>肺點</b>對氣胸特異性最高；條碼徵候只代表該處沒有肺滑動、濱海徵候只代表該點沒有氣胸、A-line 正常也看得到 <span class="ref"><span class="t">111-32（會了）</span></span></li>
 </ul>
 </div>
+</section>
+
+<section class="chap">
 <div class="box">
 <h2>CH05 職業安全與傳染病 <span class="st">第 26 名｜官方 8｜總複習 11｜重答 10：再錯 3、二選一 0、疑慮 0、會了 7</span></h2>
 <p class="often">官方 8 題全在「職業性感染」p.104–112，每年 1 題。傳染途徑與防護見 CH05 下方「傳染途徑七類比較」。</p>
@@ -865,7 +902,6 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 發燒＋全身瘀斑、無疫區史→標準＋<b>飛沫防護</b>，插管戴口罩加面罩 <span class="ref"><span class="t">A-14（會了）</span></span></li>
 </ul>
 </div>
-</div>
 <h3>傳染途徑七類比較 <span class="pg">CH42 表 42-1 p.1092；防護 CH05</span> <span class="ref"><span class="t">✓A-14（會了）</span>、<span class="t">✓111-8（會了）</span>、<span class="t">✓H-95（會了）</span></span></h3>
 <table class="cmp">
 <tr><th style="width:14%">途徑（防護）</th><th style="width:31%">想像畫面</th><th>疾病（表 42-1 全部）與記法</th></tr>
@@ -877,11 +913,11 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <tr><td>血液或體液</td><td>針頭：刺青、穿耳洞共用針頭、沒戴套的性行為（課本另有輸血）</td><td><b>B 型肝炎</b>（B 諧音 Blood）、<b>愛滋病</b></td></tr>
 <tr><td>先天性</td><td>寶寶：媽媽肚子裡的寶寶直接被傳染</td><td>只有一個→<b>先天性梅毒</b></td></tr>
 </table>
+</section>
 
 <!-- =================== 第三優先 =================== -->
+<section class="chap">
 <div class="tier">第三優先：錯題重答大多答對，考前掃過（CH55、48、46、44、60、11、57）</div>
-
-<div class="g2">
 <div class="box">
 <h2>CH55 運動賽事救護 <span class="st">第 32 名｜官方 5｜總複習 11｜重答 7：再錯 2、二選一 0、疑慮 2、會了 3</span></h2>
 <ul>
@@ -894,23 +930,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 急性期 <b>PEACE</b>＝保護、抬高、避免抗發炎、壓迫、衛教 → 亞急性期 <b>LOVE</b>＝適當負荷、保持樂觀、增加血液循環、運動訓練；<b>POLICE</b>＝保護、適當負荷、冰、壓、抬（PRICE 的休息改成適當負荷） <span class="pg">p.1519–1520</span> <span class="ref"><span class="t">G-56（會了）</span></span></li>
 </ul>
 </div>
-<div class="box">
-<h2>CH46 行為與精神急症 <span class="st">第 36 名｜官方 13｜總複習 12｜重答 10：再錯 2、二選一 0、疑慮 0、會了 8</span></h2>
-<ul>
-<li>★★ 酒癮篩檢四問（CAGE）：想減量（Cut down）、被人厭煩（Annoyance）、罪惡感（Guilty）、早上要喝（Eye opener）；兩題陽性約七成成癮 <span class="pg">p.1232</span> <span class="ref"><span class="t">110-79（再錯）</span></span></li>
-<li>★★ 思覺失調：以<b>聽幻覺</b>為主（視幻覺多見於酒精戒斷譫妄）；機轉＝<b>多巴胺傳導增強</b>，傳統抗精神藥物＝多巴胺受器拮抗劑；男性較易自殺成功；情緒激動者不要觸摸 <span class="pg">p.1214、1229、1232</span> <span class="ref"><span class="t">113-71（再錯）</span></span></li>
-<li class="done">✓ 接觸病人前的行前評估：已知暴力傾向→等警察一起進；已知穩定→可先接觸；<b>狀況未知→先找報案人或關係人確認</b>再決定 <span class="pg">p.1220</span> <span class="ref"><span class="t">F-36（會了）</span></span></li>
-<li class="done">✓ 錯覺＝<b>實際刺激的錯誤詮釋</b>（繩子看成蛇）；幻覺＝沒有刺激卻看到聽到；妄想＝與事實相反的錯誤信念 <span class="pg">p.1233</span> <span class="ref"><span class="t">E-99（會了）</span></span></li>
-<li class="done">✓ 躁症：超過<b>一星期</b>；妄想與高昂心情一致（特殊能力、權力）；病理性贅述<b>繞回原題</b>、離題症<b>回不來</b> <span class="pg">p.1231</span> <span class="ref"><span class="t">P115-2-79（會了）</span></span></li>
-<li class="done">✓ 下躁症診斷前先排除：腦部損傷或腫瘤、甲狀腺疾病、腎衰竭、紅斑性狼瘡、安非他命／古柯鹼／迷幻藥；<b>低血鉀不在其中</b>（表現是無力、心律不整） <span class="pg">p.1231</span> <span class="ref"><span class="t">112-74（會了）</span>、？K-48</span></li>
-<li class="done">✓ 自殺危險因素：曾有準自殺行為、單身分居離婚、無業退休、與家人社會隔離、精神疾病、物質濫用；<b>作勢跳樓本身就是準自殺行為＝高風險</b> <span class="pg">p.1232</span> <span class="ref"><span class="t">111-72（會了）</span></span></li>
-<li class="done">✓ 剛喝酒的醉漢抽搐<b>不是酒精戒斷</b>（停酒後 7～48 小時才發生）；要想低血糖、電解質異常、頭部外傷 <span class="pg">p.1364–1366</span> <span class="ref"><span class="t">110-81（會了）</span>、K-75 再錯（同選項）</span></li>
-<li class="done">✓ 焦慮症＝最常見的精神疾病，極度害怕、慮病；現場仍要<b>先排除心肌梗塞</b>等內科急症 <span class="pg">p.1228</span> <span class="ref"><span class="t">113-73（會了）</span></span></li>
-<li class="done">✓ 精神危機：無法交流或有立即威脅→求援、約束（團隊<b>至少 5 人</b>）；haloperidol 對甲基安非他命中毒有益；鎮靜藥成癮性低 <span class="pg">p.1216、1218–1219</span> <span class="ref"><span class="t">114-83（會了）</span></span></li>
-</ul>
-</div>
-</div>
+</section>
 
+<section class="chap">
 <h2>CH48 新生兒急救與小兒急症 <span class="st">第 34 名｜官方 20｜總複習 19｜重答 10：再錯 1、二選一 2、疑慮 0、會了 7</span></h2>
 <p class="often">官方常考：新生兒急救（9，官方你全對，但 A～G 錯 3 題）、小兒心停、上呼吸道疾患（哮吼）、評估流程。</p>
 <div class="g2">
@@ -952,7 +974,27 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 </ul>
 </div>
 </div>
+</section>
 
+<section class="chap">
+<div class="box">
+<h2>CH46 行為與精神急症 <span class="st">第 36 名｜官方 13｜總複習 12｜重答 10：再錯 2、二選一 0、疑慮 0、會了 8</span></h2>
+<ul>
+<li>★★ 酒癮篩檢四問（CAGE）：想減量（Cut down）、被人厭煩（Annoyance）、罪惡感（Guilty）、早上要喝（Eye opener）；兩題陽性約七成成癮 <span class="pg">p.1232</span> <span class="ref"><span class="t">110-79（再錯）</span></span></li>
+<li>★★ 思覺失調：以<b>聽幻覺</b>為主（視幻覺多見於酒精戒斷譫妄）；機轉＝<b>多巴胺傳導增強</b>，傳統抗精神藥物＝多巴胺受器拮抗劑；男性較易自殺成功；情緒激動者不要觸摸 <span class="pg">p.1214、1229、1232</span> <span class="ref"><span class="t">113-71（再錯）</span></span></li>
+<li class="done">✓ 接觸病人前的行前評估：已知暴力傾向→等警察一起進；已知穩定→可先接觸；<b>狀況未知→先找報案人或關係人確認</b>再決定 <span class="pg">p.1220</span> <span class="ref"><span class="t">F-36（會了）</span></span></li>
+<li class="done">✓ 錯覺＝<b>實際刺激的錯誤詮釋</b>（繩子看成蛇）；幻覺＝沒有刺激卻看到聽到；妄想＝與事實相反的錯誤信念 <span class="pg">p.1233</span> <span class="ref"><span class="t">E-99（會了）</span></span></li>
+<li class="done">✓ 躁症：超過<b>一星期</b>；妄想與高昂心情一致（特殊能力、權力）；病理性贅述<b>繞回原題</b>、離題症<b>回不來</b> <span class="pg">p.1231</span> <span class="ref"><span class="t">P115-2-79（會了）</span></span></li>
+<li class="done">✓ 下躁症診斷前先排除：腦部損傷或腫瘤、甲狀腺疾病、腎衰竭、紅斑性狼瘡、安非他命／古柯鹼／迷幻藥；<b>低血鉀不在其中</b>（表現是無力、心律不整） <span class="pg">p.1231</span> <span class="ref"><span class="t">112-74（會了）</span>、？K-48</span></li>
+<li class="done">✓ 自殺危險因素：曾有準自殺行為、單身分居離婚、無業退休、與家人社會隔離、精神疾病、物質濫用；<b>作勢跳樓本身就是準自殺行為＝高風險</b> <span class="pg">p.1232</span> <span class="ref"><span class="t">111-72（會了）</span></span></li>
+<li class="done">✓ 剛喝酒的醉漢抽搐<b>不是酒精戒斷</b>（停酒後 7～48 小時才發生）；要想低血糖、電解質異常、頭部外傷 <span class="pg">p.1364–1366</span> <span class="ref"><span class="t">110-81（會了）</span>、K-75 再錯（同選項）</span></li>
+<li class="done">✓ 焦慮症＝最常見的精神疾病，極度害怕、慮病；現場仍要<b>先排除心肌梗塞</b>等內科急症 <span class="pg">p.1228</span> <span class="ref"><span class="t">113-73（會了）</span></span></li>
+<li class="done">✓ 精神危機：無法交流或有立即威脅→求援、約束（團隊<b>至少 5 人</b>）；haloperidol 對甲基安非他命中毒有益；鎮靜藥成癮性低 <span class="pg">p.1216、1218–1219</span> <span class="ref"><span class="t">114-83（會了）</span></span></li>
+</ul>
+</div>
+</section>
+
+<section class="chap" style="zoom:0.88">
 <h2>CH44 環境急症 <span class="st">第 38 名｜官方 21｜總複習 19｜重答 15：再錯 2、二選一 0、疑慮 0、會了 13</span></h2>
 <p class="often">官方常考：潛水急症（6）、低體溫（5）、溺水（4）、高海拔（3）、凍傷。每年 2～4 題。</p>
 <div class="g2">
@@ -1020,8 +1062,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li>預防藥：AMS／HACE 用<b>丹木斯</b>（過敏改類固醇）；HAPE 用 <b>Nifedipine</b>（曾發生者防再發）；口訣「慢、少、低、澱」</li>
 <li>★★ 急性高山病：<b>停止上升、給氧、丹木斯</b>；威而鋼／犀利士只用於<b>預防高海拔肺水腫</b> <span class="ref"><span class="t">109-80（再錯）</span></span></li>
 </ul>
+</section>
 
-<div class="g2">
+<section class="chap">
 <div class="box">
 <h2>CH60 緊急救護技術的教學技巧 <span class="st">第 39 名｜官方 9｜總複習 8｜重答 5：再錯 2、二選一 0、疑慮 0、會了 3</span></h2>
 <ul>
@@ -1031,6 +1074,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 情境模式（文化分析模式）缺點＝<b>難有具體課程藍圖</b>、易被意識形態操控 <span class="pg">p.1612–1613</span> <span class="ref"><span class="t">113-99（會了）</span></span></li>
 </ul>
 </div>
+</section>
+
+<section class="chap">
 <div class="box">
 <h2>CH11 科學思考基礎 <span class="st">第 43 名｜官方 9｜總複習 8｜重答 9：再錯 0、二選一 0、疑慮 2、會了 7｜未重答：錯 0、疑慮 1</span></h2>
 <ul>
@@ -1051,9 +1097,9 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li>？ 問卷研究：<b>再測信度</b>＝隔一段時間請同一批人再填；專家內容效度提升的是<b>效度</b>；隨機抽樣減少選擇偏差；問卷仍要告知後同意 <span class="pg">p.233–240</span> <span class="ref">110-7、？K-3</span></li>
 </ul>
 </div>
-</div>
+</section>
 
-<div class="g2">
+<section class="chap">
 <div class="box">
 <h2>CH57 常見天然災害 <span class="st">第 53 名｜官方 10｜總複習 8｜重答 10：再錯 0、二選一 0、疑慮 1、會了 9｜未重答：錯 0、疑慮 1</span></h2>
 <ul>
@@ -1068,10 +1114,10 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <li class="done">✓ 被指派救護區就<b>留守本務</b>，人力不足回報直屬長官，不自行去挖掘 <span class="ref"><span class="t">D-14（會了）</span></span></li>
 </ul>
 </div>
-</div>
+</section>
 
 <!-- =================== 英文縮寫口訣 =================== -->
-<div class="tier">英文縮寫口訣：每個字母的中文與用途</div>
+<div class="tier pb">英文縮寫口訣：每個字母的中文與用途</div>
 <style>.acro{table-layout:fixed}.acro th:nth-child(1){width:17%}.acro th:nth-child(2){width:55%}.acro th:nth-child(3){width:28%}.acro td:first-child{font-weight:bold}.acro td:first-child .pg{font-weight:normal;margin-left:1.5mm}</style>
 <table class="split acro">
 <tr><th>縮寫</th><th>每個字母（中文）</th><th>用在哪裡</th></tr>
@@ -1133,7 +1179,7 @@ td.grp { background: #ececec; font-weight: bold; padding: .3mm 1.1mm; -webkit-pr
 <tr><td>APGAR<span class="pg">CH48 p.1271</span></td><td><b>A</b> 外觀 → <b>P</b> 心跳 → <b>G</b> 面部表情 → <b>A</b> 活動力 → <b>R</b> 呼吸，各 0～2 分</td><td>出生 1、5 分鐘評估；5 分鐘仍＜7 分要每 5 分鐘再評</td></tr>
 </table>
 
-<div class="tier">其他章節的錯題與有疑慮考點</div>
+<div class="tier pb">其他章節的錯題與有疑慮考點</div>
 <table class="split">
 <tr><th style="width:13%">章節</th><th>考點</th><th style="width:9%">題號</th></tr>
 <tr><td colspan="3" class="grp">EMS 體系、法規與品質</td></tr>
